@@ -30,14 +30,6 @@ const cartCount = cart.reduce(
     <div>
       <header>
         <div className="bg-[#F5F5F5] flex justify-between items-center px-4 py-2 sm:text-xs text-[8px] font-medium text-gray-500">
-          <Image
-            src="/assests/logo2.svg"
-            alt="logo"
-            width={24}
-            height={24}
-            className="w-[24px] h-[24px]"
-          />
-
           {/* Right side links for large screens */}
           <div className="hidden sm:flex gap-2">
           <Link href="/cart" className="hover:text-gray-800 pr-2 text-[15px]">
