@@ -7,9 +7,8 @@ import Link from "next/link";
 import { FaArrowRight } from "react-icons/fa";
 import { motion } from "framer-motion";
 
-/* 🔑 SINGLE SOURCE OF TRUTH */
 export interface Product {
-  id: number;
+  id: string;
   slug: string;
   title: string;
   price: number;
@@ -32,13 +31,14 @@ export default function HeroClient({ featured }: Props) {
       <div className="flex flex-col items-center text-center py-6 px-4">
         <p className="text-sm uppercase tracking-widest mb-2">First Look</p>
 
-        <h1 className="text-4xl md:text-6xl font-medium mb-4">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-medium mb-4">
           Lamaaz Footwear
         </h1>
 
-        <p className="text-gray-700 max-w-2xl mb-6">
+        <p className="text-gray-700 text-lg max-w-2xl mb-6">
           Introducing Lamaaz Footwear for every step you take — sneakers, loafers,
-          sandals & more. Walk in comfort, style & confidence every day.
+          sandals & more. Step confidently, walk in style, and enjoy quality that
+          lasts all day, every day.
         </p>
 
         <Link href="/all-products">
@@ -61,24 +61,26 @@ export default function HeroClient({ featured }: Props) {
         </motion.div>
 
         <div className="max-w-7xl mx-auto">
-          {featured.length > 0 && (
+          {featured.length > 0 ? (
             <FeaturedSlider products={featured} />
+          ) : (
+            <p className="text-center text-gray-500">No featured products found.</p>
           )}
         </div>
       </div>
 
       {/* PROMO SECTION */}
       <div className="bg-pink-100 py-16 px-6 rounded-xl mx-4 md:mx-20 my-12 flex flex-col md:flex-row items-center justify-between">
-        <div className="max-w-xl">
+        {/* Text */}
+        <div className="max-w-xl text-center md:text-left">
           <p className="text-red-600 font-bold tracking-widest mb-3">SALE</p>
 
-          <h2 className="text-4xl font-extrabold mb-4">
-            Girls Sneakers Collection
+          <h2 className="text-4xl md:text-5xl font-extrabold mb-4">
+            Girls Joggers Collection
           </h2>
 
           <p className="text-gray-700 mb-6">
-            Trendy, lightweight & ultra-comfortable sneakers — perfect for school,
-            play & daily wear.
+            Stylish & comfortable joggers designed for school, outings & daily wear.
           </p>
 
           <Link href="/all-products">
@@ -88,6 +90,7 @@ export default function HeroClient({ featured }: Props) {
           </Link>
         </div>
 
+        {/* Image */}
         <motion.div
           initial={{ opacity: 0, x: 80 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -104,6 +107,6 @@ export default function HeroClient({ featured }: Props) {
           />
         </motion.div>
       </div>
-    </div>
+    </div> // ✅ Ensure only 1 root div wrapping everything
   );
 }

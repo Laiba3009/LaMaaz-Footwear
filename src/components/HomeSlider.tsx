@@ -3,7 +3,7 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
-import  Link from "next/Link"
+import  Link from "next/link"
 import { Typewriter } from "react-simple-typewriter";
 import { motion } from "framer-motion";
 

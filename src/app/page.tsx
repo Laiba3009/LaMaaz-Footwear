@@ -1,12 +1,20 @@
+// src/app/page.tsx
 import HeroClient from "@/components/HeroClient";
-import { supabase } from "../lib/supabaseClient";
+import { supabase } from "@/lib/supabaseClient";
+import { Product } from "@/types/product";
 
 export default async function Page() {
   const { data: featured } = await supabase
     .from("products")
-    .select("id, slug, title, price, fake_price, sale_tag, image_urls")
+    .select("*")
     .eq("is_featured", true)
     .order("created_at", { ascending: false });
 
-  return <HeroClient featured={featured || []} />;
+  // id ko string me convert kar do for type-safety
+  const mappedFeatured: Product[] = (featured || []).map((p: any) => ({
+    ...p,
+    id: String(p.id),
+  }));
+
+  return <HeroClient featured={mappedFeatured} />;
 }
