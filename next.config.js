@@ -1,7 +1,14 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  experimental: {
-    serverActions: { allowedOrigins: ['*'] }
-  }
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "kxoggaqiqcqhbnlfmhdp.supabase.co",
+        pathname: "/storage/v1/object/public/**",
+      },
+    ],
+  },
 };
+
 module.exports = nextConfig;

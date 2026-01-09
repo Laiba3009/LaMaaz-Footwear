@@ -33,7 +33,8 @@ export async function POST(req: Request) {
     const size = formData.get("size") as string;
     const color = formData.get("color") as string;
     const stock = Number(formData.get("stock"));
-
+    const fake_price = Number(formData.get("fake_price"));
+    const sale_tag = formData.get("sale_tag") as string;
     const images = formData.getAll("images") as File[]; // multiple images
     const video = formData.get("video") as File | null;
 
@@ -66,8 +67,10 @@ const slug = `${title.toLowerCase().replace(/\s+/g, "-")}-${uuidv4().slice(0, 8)
       title,
       description,
       price,
+      fake_price,
       size,
       color,
+      sale_tag,
       stock,
       image_urls, // multiple images array
       video_url,  // single video

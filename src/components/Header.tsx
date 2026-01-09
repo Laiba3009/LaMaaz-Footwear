@@ -1,12 +1,12 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
 import { FaSearch } from 'react-icons/fa';
 import { FaRegHeart } from 'react-icons/fa6';
 import { BiShoppingBag } from 'react-icons/bi';
 import { IoMenu } from 'react-icons/io5';
 import { RxCross1 } from 'react-icons/rx';
+import { useState, useEffect } from 'react';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -14,6 +14,17 @@ export default function Header() {
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
+  const [cart, setCart] = useState<any[]>([]);
+
+useEffect(() => {
+  const storedCart = JSON.parse(localStorage.getItem("cart") || "[]");
+  setCart(storedCart);
+}, []);
+const cartCount = cart.reduce(
+  (total, item) => total + item.qty,
+  0
+);
+
 
   return (
     <div>
@@ -53,15 +64,9 @@ export default function Header() {
         {/* Main navigation */}
         <div className="flex flex-wrap justify-between items-center px-4 py-4">
           {/* Left section (Logo) */}
-          <div className="flex items-center">
-            <Image
-              src="/assests/nike.png"
-              alt="Nike Logo"
-              className="md:w-[78px] sm:w-[60px] w-[40px]"
-              width={40}
-              height={40}
-            />
-          </div>
+         <div className="text-2xl md:text-3xl font-italic tracking-wide text-black cursor-pointer">
+  Lamaaz<span className="text-gray-600"> Store</span>
+</div>
 
           {/* Center section (Navigation Links) for large screens */}
           <nav className="hidden sm:flex gap-4 text-[14px] font-medium md:text-[16px] text-gray-700">
@@ -112,9 +117,17 @@ export default function Header() {
               <FaSearch className="absolute right-3 top-2.5 text-gray-500" />
             </div>
             <FaRegHeart className="text-gray-700 sm:w-[24px] sm:h-[24px] w-[16px] h-[16px] cursor-pointer hover:text-black" />
-            <Link href="/cart" className="hover:text-gray-800">
-              <BiShoppingBag className="text-gray-700 sm:w-[24px] sm:h-[24px] w-[16px] h-[16px] cursor-pointer hover:text-black" />
-            </Link>
+  <Link href="/cart" className="relative hover:text-gray-800">
+  <BiShoppingBag className="text-gray-700 sm:w-[24px] sm:h-[24px] w-[16px] h-[16px]" />
+
+  {cartCount > 0 && (
+    <span className="absolute -top-2 -right-2 bg-black text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full">
+      {cartCount}
+    </span>
+  )}
+</Link>
+
+
           </div>
         </div>
 
