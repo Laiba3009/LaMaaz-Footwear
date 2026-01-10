@@ -8,7 +8,7 @@ import { FaArrowRight } from "react-icons/fa";
 import { motion } from "framer-motion";
 
 export interface Product {
-  id: string;
+  id:number;
   slug: string;
   title: string;
   price: number;
@@ -70,6 +70,9 @@ export default function HeroClient({ featured }: Props) {
       </div>
 
       {/* PROMO SECTION */}
+      <h1 className="mt-6 sm:mt-8 text-3xl text-center  sm:text-4xl md:text-5xl font-semibold"> STEP INTO WHAT FEELS GOOD </h1> 
+      <p className="mt-2 sm:mt-4 text-sm sm:text-base text-center text-gray-700">
+         Cause everyone should know the feeling of running in that perfect pair! </p>
       <div className="bg-pink-100 py-16 px-6 rounded-xl mx-4 md:mx-20 my-12 flex flex-col md:flex-row items-center justify-between">
         {/* Text */}
         <div className="max-w-xl text-center md:text-left">

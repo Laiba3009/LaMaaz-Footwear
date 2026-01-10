@@ -7,6 +7,7 @@ import { BiShoppingBag } from 'react-icons/bi';
 import { IoMenu } from 'react-icons/io5';
 import { RxCross1 } from 'react-icons/rx';
 import { useState, useEffect } from 'react';
+import TopTextSlider from './TopTextSlider';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -29,37 +30,8 @@ const cartCount = cart.reduce(
   return (
     <div>
       <header>
-        <div className="bg-[#F5F5F5] flex justify-between items-center px-4 py-2 sm:text-xs text-[8px] font-medium text-gray-500">
-          <Image
-            src="/assests/logo2.svg"
-            alt="logo"
-            width={24}
-            height={24}
-            className="w-[24px] h-[24px]"
-          />
 
-          {/* Right side links for large screens */}
-          <div className="hidden sm:flex gap-2">
-          <Link href="/cart" className="hover:text-gray-800 pr-2 text-[15px]">
-            Shopping Cart
-            </Link>
-            <Link href="/checkout" className="hover:text-gray-800 pr-2 text-[15px]">
-              Checkout
-            </Link>
-            <Link
-              href="/contact-us"
-              className="hover:text-gray-800 pr-2 text-[15px]"
-            >
-              Help
-            </Link>
-            <Link href="/join-us" className="hover:text-gray-800 pr-2 text-[15px]">
-              Join Us
-            </Link>
-            <Link href="/login" className="hover:text-gray-800 text-[15px]">
-              Sign In
-            </Link>
-          </div>
-        </div>
+       <TopTextSlider />
 
         {/* Main navigation */}
         <div className="flex flex-wrap justify-between items-center px-4 py-4">
@@ -74,34 +46,40 @@ const cartCount = cart.reduce(
               New Featured
             </Link>
             <Link
-              href="/all-products"
+              href="/products"
               className="hover:text-black whitespace-nowrap"
             >
               Men
             </Link>
             <Link
-              href="/all-products"
+              href="/products"
               className="hover:text-black whitespace-nowrap"
             >
               Women
             </Link>
             <Link
-              href="/all-products"
+              href="/products"
               className="hover:text-black whitespace-nowrap"
             >
               Kids
             </Link>
             <Link
-              href="/all-products"
+              href="/products"
               className="hover:text-black whitespace-nowrap"
             >
               Sale
             </Link>
             <Link
-              href="/all-products"
+              href="/products"
               className="hover:text-black whitespace-nowrap"
             >
-              SNKRS
+              Help
+            </Link>
+              <Link
+              href="/products"
+              className="hover:text-black whitespace-nowrap"
+            >
+              Sign In
             </Link>
           </nav>
 
@@ -194,28 +172,28 @@ const cartCount = cart.reduce(
               </Link>
               </li>
             <li>
-              <Link href="/all-products" onClick={toggleMenu}>
+              <Link href="/products" onClick={toggleMenu}>
                 Men
               </Link>
             </li>
             <li>
-              <Link href="/all-products" onClick={toggleMenu}>
+              <Link href="/products" onClick={toggleMenu}>
                 Women
               </Link>
             </li>
             <li>
-              <Link href="/all-products" onClick={toggleMenu}>
+              <Link href="/products" onClick={toggleMenu}>
                 Kids
               </Link>
             </li>
             <li>
-              <Link href="/all-products" onClick={toggleMenu}>
+              <Link href="/products" onClick={toggleMenu}>
                 Sale
               </Link>
             </li>
             <li>
-              <Link href="/all-products" onClick={toggleMenu}>
-                SNKRS
+              <Link href="/products" onClick={toggleMenu}>
+                Sneakers
               </Link>
             </li>
             <li>

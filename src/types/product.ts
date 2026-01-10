@@ -1,7 +1,7 @@
 // src/types/product.ts
 
 export interface Product {
-  id: string;          // server se number aata hai, hum string me convert karenge
+  id: number;          // server se number aata hai, hum string me convert karenge
   slug: string;
   title: string;
   price: number;
