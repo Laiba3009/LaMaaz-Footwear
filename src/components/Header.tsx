@@ -33,6 +33,31 @@ const cartCount = cart.reduce(
 
        <TopTextSlider />
 
+        <div className="bg-[#F5F5F5] flex justify-between items-center px-4 py-2 sm:text-xs text-[8px] font-medium text-gray-500">
+          {/* Right side links for large screens */}
+          <div className="hidden sm:flex gap-2">
+          <Link href="/cart" className="hover:text-gray-800 pr-2 text-[15px]">
+            Shopping Cart
+            </Link>
+            <Link href="/checkout" className="hover:text-gray-800 pr-2 text-[15px]">
+              Checkout
+            </Link>
+            <Link
+              href="/contact-us"
+              className="hover:text-gray-800 pr-2 text-[15px]"
+            >
+              Help
+            </Link>
+            <Link href="/join-us" className="hover:text-gray-800 pr-2 text-[15px]">
+              Join Us
+            </Link>
+            <Link href="/login" className="hover:text-gray-800 text-[15px]">
+              Sign In
+            </Link>
+          </div>
+        </div>
+>>>>>>> de9cc8a138fab80a9839282d6792b2ef14734015
+
         {/* Main navigation */}
         <div className="flex flex-wrap justify-between items-center px-4 py-4">
           {/* Left section (Logo) */}
