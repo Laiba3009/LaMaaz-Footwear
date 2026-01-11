@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 type Product = {
-  id: string;
+  id: number;
   slug: string;
   title: string;
   price: number;
