@@ -13,7 +13,8 @@ export default async function Page() {
   // id ko string me convert kar do for type-safety
   const mappedFeatured: Product[] = (featured || []).map((p: any) => ({
     ...p,
-    id: number(p.id),
+    id: Number(p.id),
+
   }));
 
   return <HeroClient featured={mappedFeatured} />;
