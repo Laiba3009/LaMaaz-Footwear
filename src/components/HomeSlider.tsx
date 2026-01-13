@@ -3,7 +3,7 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
-import  Link from "next/link"
+import Link from "next/link";
 import { Typewriter } from "react-simple-typewriter";
 import { motion } from "framer-motion";
 
@@ -12,155 +12,99 @@ export default function HomeSlider() {
     <div className="w-full bg-black">
       <Swiper
         modules={[Autoplay]}
-        autoplay={{ delay: 10000, disableOnInteraction: false }} // 10 sec
-        loop={true}
-        className="w-full h-[65vh]"
+        autoplay={{ delay: 10000, disableOnInteraction: false }}
+        loop
+        className="w-full h-[70vh]"
       >
-        {/* 🔹 SLIDE 1 */}
-        <SwiperSlide>
-          <div className="flex flex-col md:flex-row items-center justify-between h-full px-10 md:px-20 text-white">
-            {/* Text */}
-            <div className="max-w-xl">
-              <p className="text-red-600 font-bold tracking-widest mb-3">
-                SALE
-              </p>
+        {/* ===== SLIDE ===== */}
+        {[{
+          img: "/images/shoes-1.png",
+          off: "30% OFF",
+          words: [
+            "Extreme comfort. Lasting durability. Timeless style.",
+            "Crafted for every step you take.",
+            "Quality that lasts all day, every day."
+          ]
+        },
+        {
+          img: "/images/shoes-2.png",
+          off: "40% OFF",
+          words: [
+            "Comfort that moves. Style that lasts.",
+            "Perfect for daily wear & long journeys.",
+            "Step with confidence."
+          ]
+        },
+        {
+          img: "/images/shoes-3.png",
+          off: "35% OFF",
+          words: [
+            "Strong build. All-day comfort.",
+            "Tradition with a modern touch.",
+            "Sneakers, loafers & sandals."
+          ]
+        }].map((slide, i) => (
+          <SwiperSlide key={i}>
+<div className="h-full flex flex-col md:flex-row items-center justify-between 
+                px-6 md:px-20 
+                pt-10 sm:pt-12 md:pt-0 
+                text-white">
 
-              <h1 className="text-4xl md:text-6xl font-extrabold mb-4">
-                <Typewriter
-                  words={[
-                    "Extreme comfort. Lasting durability. Timeless style.",
-                    "Lamaaz Footwear crafted for every step you take, whether sneakers, loafers, or sandals.",
-                    "Step confidently, walk in style, and enjoy quality that lasts all day, every day.",
-                  ]}
-                  loop={false}
-                  cursor
-                  cursorStyle="|"
-                  typeSpeed={70}    // slow typing
-                  deleteSpeed={0}  // slow deleting
-                  delaySpeed={2000} // wait before deleting
+              {/* ===== TEXT AREA ===== */}
+              <div className="w-full md:w-1/2 flex flex-col  justify-center order-1 md:order-1">
+                <p className="text-red-500 font-bold tracking-widest mb-2">
+                  SALE
+                </p>
+
+                {/* FIXED HEIGHT TEXT AREA */}
+                <div className="min-h-[140px] md:min-h-[180px]">
+                  <h1 className="text-3xl md:text-6xl font-extrabold leading-tight">
+                    <Typewriter
+                      words={slide.words}
+                      loop={false}
+                      cursor
+                      typeSpeed={60}
+                      deleteSpeed={0}
+                      delaySpeed={2000}
+                    />
+                  </h1>
+                </div>
+
+                <p className="text-gray-300 mt-2">
+                  Premium Quality Footwear
+                </p>
+
+                <p className="text-green-400 text-3xl font-bold mt-3">
+                  {slide.off}
+                </p>
+
+                {/* BUTTON ALWAYS FIXED */}
+                <div className="mt-6">
+                  <Link href="/products">
+                    <button className="px-6 py-3 bg-white text-black rounded-full hover:bg-gray-200 transition">
+                      Shop Now
+                    </button>
+                  </Link>
+                </div>
+              </div>
+
+              {/* ===== IMAGE ===== */}
+              <motion.div
+                className="w-full md:w-1/2 flex justify-center items-center order-2 md:order-2 mt-8 md:mt-0"
+                initial={{ opacity: 0, x: 80 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 1 }}
+              >
+                <img
+                  src={slide.img}
+                  alt="Footwear"
+                  className="w-[260px] md:w-[420px] object-contain"
                 />
-              </h1>
+              </motion.div>
 
-              <p className="text-gray-300">
-                Men all types available – Premium Quality Footwear
-              </p>
-               <p className="text-green-400 text-3xl font-bold mb-6">
-                30% OFF
-              </p>
-                <Link href="/products">
-                <button className="px-4 py-3 bg-white mt-3 text-black rounded-full">
-                  Shop
-                </button>
-              </Link>
             </div>
-
-            {/* Image */}
-            <motion.img
-              src="/images/shoes-1.png"
-              alt="Shoes"
-              className="w-[280px] md:w-[420px]"
-              initial={{ opacity: 0, x: 100 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1 }}
-            />
-          </div>
-        </SwiperSlide>
-
-        {/* 🔹 SLIDE 2 */}
-        <SwiperSlide>
-          <div className="flex flex-col md:flex-row items-center justify-between h-full px-10 md:px-20 text-white">
-            <div className="max-w-xl">
-              <p className="text-red-600 font-bold tracking-widest mb-3">
-                SALE
-              </p>
-
-              <h1 className="text-4xl md:text-6xl font-extrabold mb-4">
-                <Typewriter
-                  words={[
-                    "Comfort that moves. Style that lasts.",
-                    "Lamaaz Footwear perfect for daily wear and long journeys.",
-                    "Step with confidence and enjoy quality that lasts."
-                  ]}
-                  loop={false}
-                  cursor
-                  cursorStyle="|"
-                  typeSpeed={70}
-                  deleteSpeed={0}
-                  delaySpeed={2000}
-                />
-              </h1>
-
-              <p className="text-gray-300">
-                Perfect for office & casual wear
-              </p>
-               <p className="text-green-400 text-3xl font-bold mb-6">
-                40% OFF
-              </p>
-                <Link href="/products">
-                <button className="px-4 py-3 bg-white mt-3 text-black rounded-full">
-                  Shop
-                </button>
-              </Link>
-            </div>
-
-            <motion.img
-              src="/images/shoes-2.png"
-              alt="Loafer"
-              className="w-[280px] md:w-[420px]"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1 }}
-            />
-          </div>
-        </SwiperSlide>
-
-        {/* 🔹 SLIDE 3 */}
-        <SwiperSlide>
-          <div className="flex flex-col md:flex-row items-center justify-between h-full px-10 md:px-20 text-white">
-            <div className="max-w-xl">
-              <p className="text-red-600 font-bold tracking-widest mb-3">
-                SALE
-              </p>
-
-              <h1 className="text-4xl md:text-6xl font-extrabold mb-4">
-                <Typewriter
-                  words={[
-                    "Strong build. All-day comfort. Timeless design.",
-                    "Lamaaz Footwear step into tradition with a modern touch.",
-                    "Perfect for sneakers, loafers, sandals & more."
-                  ]}
-                  loop={false}
-                  cursor
-                  cursorStyle="|"
-                  typeSpeed={70}
-                  deleteSpeed={0}
-                  delaySpeed={2000}
-                />
-              </h1>
-
-              <p className="text-gray-300">
-                Men all types available at LamaazStore
-              </p>
-               <p className="text-green-400 text-3xl font-bold mb-6">
-                35% OFF
-              </p>
-                <Link href="/products">
-                <button className="px-4 py-3 bg-white mt-3 text-black rounded-full">
-                  Shop
-                </button>
-              </Link>
-            </div>
-
-            <motion.img
-              src="/images/shoes-3.png"
-              alt="Sandal"
-              className="w-[280px] md:w-[420px]"
-              initial={{ opacity: 0, y: 80 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1 }}
-            />
-          </div>
-        </SwiperSlide>
+          </SwiperSlide>
+        ))}
       </Swiper>
     </div>
   );

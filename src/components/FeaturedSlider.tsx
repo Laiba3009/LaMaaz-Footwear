@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -20,69 +20,38 @@ type Product = {
 export default function FeaturedSlider({ products }: { products: Product[] }) {
   const sliderRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const slider = sliderRef.current;
-    if (!slider) return;
-
-    const timer = setTimeout(() => {
-      slider.scrollBy({ left: 320, behavior: "smooth" });
-    }, 1200);
-
-    return () => clearTimeout(timer);
-  }, []);
-
   const scrollLeft = () =>
     sliderRef.current?.scrollBy({ left: -320, behavior: "smooth" });
 
   const scrollRight = () =>
     sliderRef.current?.scrollBy({ left: 320, behavior: "smooth" });
 
-  function addToCart(product: Product) {
-    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
-
-    const item = {
-      id: product.id,
-      title: product.title,
-      price: product.price,
-      image: product.image_urls?.[0] || "/images/placeholder.png",
-      size: product.size?.split(",")[0] || "Default",
-      color: product.color?.split(",")[0] || "Default",
-      qty: 1,
-    };
-
-    const index = cart.findIndex(
-      (i: any) =>
-        i.id === item.id &&
-        i.size === item.size &&
-        i.color === item.color
-    );
-
-    if (index > -1) cart[index].qty += 1;
-    else cart.push(item);
-
-    localStorage.setItem("cart", JSON.stringify(cart));
-    alert("Product added to cart 🛒");
-  }
-
   return (
-    <div className="relative mt-14">
+    <div className="relative w-full overflow-hidden">
+
+      {/* LEFT ICON */}
       <button
         onClick={scrollLeft}
-        className="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-white shadow rounded-full p-2"
+        className="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 z-20
+                   bg-white shadow-lg rounded-full p-2"
       >
-        <ChevronLeft size={20} />
+        <ChevronLeft size={22} />
       </button>
 
+      {/* RIGHT ICON */}
       <button
         onClick={scrollRight}
-        className="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-white shadow rounded-full p-2"
+        className="hidden md:flex absolute right-2 top-1/2 -translate-y-1/2 z-20
+                   bg-white shadow-lg rounded-full p-2"
       >
-        <ChevronRight size={20} />
+        <ChevronRight size={22} />
       </button>
 
+      {/* SLIDER */}
       <div
         ref={sliderRef}
-        className="flex gap-6 overflow-x-scroll snap-x snap-mandatory scroll-smooth no-scrollbar px-10"
+        className="flex gap-5 overflow-x-scroll snap-x snap-mandatory
+                   scroll-smooth no-scrollbar px-0"
       >
         {products.map((p) => {
           const imageSrc =
@@ -93,11 +62,13 @@ export default function FeaturedSlider({ products }: { products: Product[] }) {
           return (
             <div
               key={p.id}
-              className="min-w-[260px] sm:min-w-[300px] bg-gray-100 rounded-2xl shadow snap-start flex flex-col"
+              className="min-w-[260px] sm:min-w-[300px]
+                         bg-gray-100 rounded-2xl shadow snap-start"
             >
               <Link href={`/products/${p.slug}`} className="relative block">
                 {p.sale_tag && (
-                  <span className="absolute top-3 left-3 bg-red-600 text-white text-xs px-3 py-1 rounded-full z-10">
+                  <span className="absolute top-3 left-3 bg-red-600 text-white
+                                   text-xs px-3 py-1 rounded-full z-10">
                     {p.sale_tag}
                   </span>
                 )}
@@ -121,12 +92,15 @@ export default function FeaturedSlider({ products }: { products: Product[] }) {
                         Rs {p.fake_price}
                       </span>
                     )}
-                    <span className="text-lg font-bold">Rs {p.price}</span>
+                    <span className="text-lg font-bold">
+                      Rs {p.price}
+                    </span>
                   </div>
 
                   <button
                     onClick={() => addToCart(p)}
-                    className="px-4 py-2 text-sm bg-black text-white rounded-full hover:bg-gray-800"
+                    className="px-4 py-2 text-sm bg-black text-white
+                               rounded-full hover:bg-gray-800"
                   >
                     Add to Cart
                   </button>
@@ -138,4 +112,32 @@ export default function FeaturedSlider({ products }: { products: Product[] }) {
       </div>
     </div>
   );
+}
+
+/* ================= CART FUNCTION ================= */
+function addToCart(product: Product) {
+  const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+
+  const item = {
+    id: product.id,
+    title: product.title,
+    price: product.price,
+    image: product.image_urls?.[0] || "/images/placeholder.png",
+    size: product.size?.split(",")[0] || "Default",
+    color: product.color?.split(",")[0] || "Default",
+    qty: 1,
+  };
+
+  const index = cart.findIndex(
+    (i: any) =>
+      i.id === item.id &&
+      i.size === item.size &&
+      i.color === item.color
+  );
+
+  if (index > -1) cart[index].qty += 1;
+  else cart.push(item);
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  window.dispatchEvent(new Event("cartUpdated"));
 }

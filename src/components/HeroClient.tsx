@@ -41,7 +41,7 @@ export default function HeroClient({ featured }: Props) {
           lasts all day, every day.
         </p>
 
-        <Link href="/all-products">
+        <Link href="products">
           <button className="flex items-center gap-2 px-6 py-3 bg-black text-white rounded-full hover:bg-gray-800 transition">
             Shop <FaArrowRight />
           </button>

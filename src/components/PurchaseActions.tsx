@@ -17,45 +17,49 @@ export default function PurchaseActions({
   const router = useRouter();
   const [qty, setQty] = useState(1);
 
-  function addToCart(goCheckout = false) {
-    if (!selectedSize || !selectedColor) {
-      alert("Please select size and color first ❗");
-      return;
-    }
-
-    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
-
-    const item = {
-      id: product.id,
-      title: product.title,
-      price: product.price,
-      image: product.image_urls?.[0],
-      size: selectedSize,
-      color: selectedColor,
-      qty
-    };
-
-    const existingIndex = cart.findIndex(
-      (i: any) =>
-        i.id === item.id &&
-        i.size === item.size &&
-        i.color === item.color
-    );
-
-    if (existingIndex > -1) {
-      cart[existingIndex].qty += qty;
-    } else {
-      cart.push(item);
-    }
-
-    localStorage.setItem("cart", JSON.stringify(cart));
-
-    if (goCheckout) {
-      router.push("/checkout");
-    } else {
-      alert("Added to cart ✅");
-    }
+ function addToCart(goCheckout = false) {
+  if (!selectedSize || !selectedColor) {
+    alert("Please select size and color first ❗");
+    return;
   }
+
+  const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+
+  const item = {
+    id: product.id,
+    title: product.title,
+    price: product.price,
+    image: product.image_urls?.[0],
+    size: selectedSize,
+    color: selectedColor,
+    qty
+  };
+
+  const existingIndex = cart.findIndex(
+    (i: any) =>
+      i.id === item.id &&
+      i.size === item.size &&
+      i.color === item.color
+  );
+
+  if (existingIndex > -1) {
+    cart[existingIndex].qty += qty;
+  } else {
+    cart.push(item);
+  }
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+
+  // ✅ IMPORTANT: header ko notify karo
+  window.dispatchEvent(new Event("cartUpdated"));
+
+  if (goCheckout) {
+    router.push("/checkout");
+  } else {
+    alert("Added to cart ✅");
+  }
+}
+
 
   return (
     <div className="mt-6 space-y-4">

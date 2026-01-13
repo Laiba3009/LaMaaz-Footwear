@@ -27,7 +27,7 @@ export default function ProductCard({ product }: any) {
 
       {/* CONTENT */}
       <div className="mt-3 space-y-1">
-        <h2 className="font-title text-lg">
+        <h2 className="font-title text-etalic text-lg">
           {product.title}
         </h2>
 
