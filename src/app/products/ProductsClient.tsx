@@ -13,7 +13,6 @@ export default function ProductsClient() {
   const [category, setCategory] = useState("");
   const [loading, setLoading] = useState(true);
 
-  /* ================= FETCH DATA ================= */
   useEffect(() => {
     async function fetchData() {
       try {
@@ -25,8 +24,8 @@ export default function ProductsClient() {
         const pData = await pRes.json();
         const cData = await cRes.json();
 
-        setProducts(pData);
-        setCategories(cData);
+        setProducts(Array.isArray(pData) ? pData : []);
+        setCategories(Array.isArray(cData) ? cData : []);
       } catch (err) {
         console.error(err);
       } finally {
@@ -38,10 +37,9 @@ export default function ProductsClient() {
   }, []);
 
   if (loading) {
-    return <div className="p-10 text-center">Loading products...</div>;
+    return <div className="p-6 text-center">Loading products...</div>;
   }
 
-  /* ================= FILTER LOGIC ================= */
   const filteredProducts = products.filter((p: any) => {
     const matchesCategory =
       !category || String(p.category_id) === category;
@@ -61,17 +59,17 @@ export default function ProductsClient() {
   });
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-10">
-      <h1 className="text-3xl font-semibold mb-8">
+    <div className="max-w-7xl mx-auto px-3 sm:px-4 py-6 sm:py-10">
+      <h1 className="text-xl sm:text-3xl font-semibold mb-4 sm:mb-8">
         {searchQuery
           ? `Search results for "${searchQuery}"`
           : "All Products"}
       </h1>
 
       {/* FILTER */}
-      <div className="mb-8">
+      <div className="mb-5 sm:mb-8">
         <select
-          className="border px-4 py-2 rounded"
+          className="border px-3 py-2 rounded w-full sm:w-auto"
           value={category}
           onChange={(e) => setCategory(e.target.value)}
         >
@@ -84,15 +82,15 @@ export default function ProductsClient() {
         </select>
       </div>
 
-      {/* PRODUCTS */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+      {/* PRODUCTS GRID */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-6">
         {filteredProducts.map((product: any) => (
           <ProductCard key={product.id} product={product} />
         ))}
       </div>
 
       {filteredProducts.length === 0 && (
-        <p className="text-center text-gray-500 mt-12">
+        <p className="text-center text-gray-500 mt-10">
           No products found
         </p>
       )}
